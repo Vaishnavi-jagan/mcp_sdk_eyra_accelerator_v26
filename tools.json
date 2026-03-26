@@ -1,0 +1,5058 @@
+{
+  "tools": [
+    {
+      "name": "get_llm_models_api_v1_agent_llm_get_llm_providers_get",
+      "description": "Get Llm Models - Get all LLM models.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/llm/get_llm_providers"
+      }
+    },
+    {
+      "name": "get_credentials_by_project_api_v1_agent_llm_credentials_project__project_id__get",
+      "description": "Get Credentials By Project - Get all credentials for a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/llm/credentials/project/{project_id}"
+      }
+    },
+    {
+      "name": "update_llm_credential_api_v1_agent_llm_credentials__provider_name___model_name__put",
+      "description": "Update Llm Credential - Updates LLM credentials for a specified provider and model. Use this endpoint to modify authentication details, API keys, or configuration settings for language model integrations. Requires the provid...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_name": {
+            "type": "string",
+            "title": "Provider Name"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "default": {
+            "default": false,
+            "title": "Default",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "provider_name",
+          "model_name",
+          "api_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/llm/credentials/{provider_name}/{model_name}"
+      }
+    },
+    {
+      "name": "delete_llm_credential_api_v1_agent_llm_credentials__provider_name___model_name__delete",
+      "description": "Delete Llm Credential - Delete an LLM credential.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_name": {
+            "type": "string"
+          },
+          "model_name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "provider_name",
+          "model_name",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/llm/credentials/{provider_name}/{model_name}"
+      }
+    },
+    {
+      "name": "verify_llm_credential_api_v1_agent_llm_verify_llm_credential_post",
+      "description": "Verify Llm Credential - Verify an LLM credential.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_name": {
+            "type": "string"
+          },
+          "api_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider_name",
+          "api_key"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/llm/verify_llm_credential"
+      }
+    },
+    {
+      "name": "add_llm_credential_legacy_api_v1_agent_llm_add_llm_credential_post",
+      "description": "Add Llm Credential Legacy - Legacy endpoint for adding LLM credential (deprecated).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider_name": {
+            "type": "string",
+            "title": "Provider Name"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "default": {
+            "default": false,
+            "title": "Default",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "provider_name",
+          "model_name",
+          "api_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/llm/add_llm_credential"
+      }
+    },
+    {
+      "name": "get_llm_logs_api_v1_agent_llm_llm_logs_get",
+      "description": "Get Llm Logs - Get all LLM logs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/llm/llm_logs"
+      }
+    },
+    {
+      "name": "get_llm_logs_by_project_id_api_v1_agent_llm_llm_logs__project_id__get",
+      "description": "Get Llm Logs By Project Id - Get all LLM logs by project id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/llm/llm_logs/{project_id}"
+      }
+    },
+    {
+      "name": "get_default_credential_by_project_api_v1_agent_llm_credentials_project__project_id__default_get",
+      "description": "Get Default Credential By Project - Get the default credential for a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/llm/credentials/project/{project_id}/default"
+      }
+    },
+    {
+      "name": "refine_epics_api_v1_agent_planning_refine_epics_post",
+      "description": "Refine Epics",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "Epics": {
+            "type": "array",
+            "title": "Epics",
+            "items": {}
+          },
+          "AdditionalInfo": {
+            "title": "Additionalinfo",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "Epics",
+          "AdditionalInfo",
+          "project_id",
+          "jira_project_key",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "llm_model",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/refine_epics"
+      }
+    },
+    {
+      "name": "generate_missing_epics_api_v1_agent_planning_generate_missing_epics_post",
+      "description": "Generate Missing Epics",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "project_id",
+          "jira_project_key",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "llm_model",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/generate_missing_epics"
+      }
+    },
+    {
+      "name": "generate_us_for_epic_api_v1_agent_planning_generate_userstories_post",
+      "description": "Generate Us For Epic",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "Epics": {
+            "type": "array",
+            "title": "Epics",
+            "items": {}
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "generated_us": {
+            "title": "Generated Us",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "human_feedback": {
+            "title": "Human Feedback",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "Epics",
+          "issue_key",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "project_id",
+          "llm_model",
+          "jira_project_key",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/generate_userstories"
+      }
+    },
+    {
+      "name": "refine_userstories_api_v1_agent_planning_refine_userstories_post",
+      "description": "Refine Userstories",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "Epic_list": {
+            "type": "array",
+            "title": "Epic List",
+            "items": {}
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "AdditionalInfo": {
+            "title": "Additionalinfo",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "generated_us": {
+            "type": "array",
+            "title": "Generated Us",
+            "items": {}
+          },
+          "human_feedback": {
+            "title": "Human Feedback",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "Epic_list",
+          "issue_key",
+          "AdditionalInfo",
+          "project_id",
+          "jira_project_key",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "llm_model",
+          "generated_us",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/refine_userstories"
+      }
+    },
+    {
+      "name": "fetch_issue_summary_api_v1_agent_planning_fetch_issue_summary_post",
+      "description": "Fetch Issue Summary",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "issue_type": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "issue_type",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_issue_summary"
+      }
+    },
+    {
+      "name": "generate_missing_userstories_api_v1_agent_planning_generate_missing_userstories_post",
+      "description": "Generate Missing Userstories",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "project_id",
+          "jira_project_key",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "llm_model",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/generate_missing_userstories"
+      }
+    },
+    {
+      "name": "generate_acceptance_criteria_api_v1_agent_planning_generate_ac_post",
+      "description": "Generate Acceptance Criteria",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "UserStories": {
+            "type": "array",
+            "title": "Userstories",
+            "items": {}
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "generated_ac": {
+            "title": "Generated Ac",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "UserStories",
+          "issue_key",
+          "project_id",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "jira_project_key",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/generate_ac"
+      }
+    },
+    {
+      "name": "refine_ac_api_v1_agent_planning_refine_ac_post",
+      "description": "Refine Ac",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_story_list": {
+            "type": "array",
+            "title": "User Story List",
+            "items": {}
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "AC_list": {
+            "type": "array",
+            "title": "Ac List",
+            "items": {}
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "human_feedback": {
+            "title": "Human Feedback",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "user_story_list",
+          "issue_key",
+          "AC_list",
+          "project_id",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "jira_project_key",
+          "user_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/refine_ac"
+      }
+    },
+    {
+      "name": "epics_generation_image_api_v1_agent_planning_epics_generation_image_post",
+      "description": "Epics Generation Image - Generate epics from an image, enhanced with KF examples",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          },
+          "additional_input": {
+            "title": "Additional Input",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "title": "Project Id",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/epics_generation_image"
+      }
+    },
+    {
+      "name": "issue_creation_api_v1_agent_planning_issue_creation_post",
+      "description": "Issue Creation - Create issues in Jira with proper error handling and response formatting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "body": {
+            "type": "array",
+            "title": "Payload",
+            "items": {
+              "type": "object",
+              "title": "IssueCreation",
+              "properties": {
+                "project_key": {
+                  "type": "string",
+                  "title": "Project Key"
+                },
+                "parent_issue_key": {
+                  "title": "Parent Issue Key",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "summary": {
+                  "type": "string",
+                  "title": "Summary"
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description"
+                },
+                "issue_type": {
+                  "type": "string",
+                  "title": "Issue Type"
+                },
+                "priority": {
+                  "title": "Priority",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "is_subtask": {
+                  "default": false,
+                  "title": "Is Subtask",
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "chat": {
+                  "default": false,
+                  "title": "Chat",
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "project_key",
+                "summary",
+                "description",
+                "issue_type"
+              ]
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/issue_creation"
+      }
+    },
+    {
+      "name": "list_issues_api_v1_agent_planning_list_issues_post",
+      "description": "List Issues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string",
+            "title": "Project Key"
+          },
+          "issue_type": {
+            "type": "string",
+            "title": "Issue Type"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          }
+        },
+        "required": [
+          "project_key",
+          "issue_type",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/list_issues"
+      }
+    },
+    {
+      "name": "list_issue_details_api_v1_agent_planning_list_issue_details_get",
+      "description": "List Issue Details",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issue_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/planning/list_issue_details"
+      }
+    },
+    {
+      "name": "list_child_issues_api_v1_agent_planning_list_child_issues_post",
+      "description": "List Child Issues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issue_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/list_child_issues"
+      }
+    },
+    {
+      "name": "fetch_priority_api_v1_agent_planning_fetch_priority_post",
+      "description": "Fetch Priority - API endpoint to fetch priority values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_priority"
+      }
+    },
+    {
+      "name": "fetch_project_hierarchy_api_v1_agent_planning_fetch_issue_hierarchy_post",
+      "description": "Fetch Project Hierarchy - API endpoint to fetch project hierarchy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_issue_hierarchy"
+      }
+    },
+    {
+      "name": "update_issue_api_v1_agent_planning_update_issue_put",
+      "description": "Update Issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "summary": {
+            "title": "Summary",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "title": "Description",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "title": "Priority",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "title": "Status",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assignee": {
+            "title": "Assignee",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duedate": {
+            "title": "Duedate",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sprint": {
+            "title": "Sprint",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "story_points": {
+            "title": "Story Points",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "issue_key"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/planning/update_issue"
+      }
+    },
+    {
+      "name": "delete_issue_api_v1_agent_planning_delete_issue_delete",
+      "description": "Delete Issue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issue_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/planning/delete_issue"
+      }
+    },
+    {
+      "name": "fetch_available_assignees_api_v1_agent_planning_fetch_available_assignees_post",
+      "description": "Fetch Available Assignees",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_available_assignees"
+      }
+    },
+    {
+      "name": "fetch_backlog_issues_api_v1_agent_planning_fetch_backlog_issues_post",
+      "description": "Fetch Backlog Issues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_backlog_issues"
+      }
+    },
+    {
+      "name": "fetch_issues_not_in_sprint_api_v1_agent_planning_fetch_issues_not_in_sprint_post",
+      "description": "Fetch Issues Not In Sprint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "project_key": {
+            "type": "string",
+            "title": "Project Key"
+          },
+          "issue_types": {
+            "type": "array",
+            "title": "Issue Types",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "project_key",
+          "issue_types"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_issues_not_in_sprint"
+      }
+    },
+    {
+      "name": "fetch_issues_in_sprint_api_v1_agent_planning_fetch_issues_in_sprint_post",
+      "description": "Fetch Issues In Sprint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "project_key": {
+            "type": "string",
+            "title": "Project Key"
+          },
+          "issue_types": {
+            "type": "array",
+            "title": "Issue Types",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sprint_name": {
+            "type": "string",
+            "title": "Sprint Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "project_key",
+          "issue_types",
+          "sprint_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_issues_in_sprint"
+      }
+    },
+    {
+      "name": "fetch_sprint_velocity_api_v1_agent_planning_fetch_sprint_velocity_post",
+      "description": "Fetch Sprint Velocity",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "sprint_name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "sprint_name",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_sprint_velocity"
+      }
+    },
+    {
+      "name": "fetch_available_sprints_api_v1_agent_planning_fetch_available_sprints_post",
+      "description": "Fetch Available Sprints",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/fetch_available_sprints"
+      }
+    },
+    {
+      "name": "get_sprints_by_iteration_api_v1_agent_planning_get_sprints_by_iteration_post",
+      "description": "Get Sprints By Iteration",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "iteration": {
+            "type": "integer"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "iteration",
+          "year",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_sprints_by_iteration"
+      }
+    },
+    {
+      "name": "get_project_releases_api_v1_agent_planning_get_project_releases_post",
+      "description": "Get Project Releases",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_project_releases"
+      }
+    },
+    {
+      "name": "get_user_stories_in_release_api_v1_agent_planning_get_user_stories_in_release_post",
+      "description": "Get User Stories In Release",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "release_name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "release_name",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_user_stories_in_release"
+      }
+    },
+    {
+      "name": "get_all_jira_projects_api_v1_agent_planning_get_all_jira_projects_post",
+      "description": "Get All Jira Projects",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_all_jira_projects"
+      }
+    },
+    {
+      "name": "get_project_fields_api_v1_agent_planning_get_project_fields_post",
+      "description": "Get Project Fields",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_project_fields"
+      }
+    },
+    {
+      "name": "add_jira_fields_api_v1_agent_planning_add_jira_fields_post",
+      "description": "Add Jira Fields",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_name": {
+            "type": "string",
+            "title": "Jira Project Name"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "field_name": {
+            "type": "string",
+            "title": "Field Name"
+          },
+          "field_custom_name": {
+            "type": "string",
+            "title": "Field Custom Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "jira_project_name",
+          "jira_project_key",
+          "field_name",
+          "field_custom_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/add_jira_fields"
+      }
+    },
+    {
+      "name": "process_query_api_v1_agent_planning_process_query_post",
+      "description": "Process Query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "query"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/process_query"
+      }
+    },
+    {
+      "name": "get_user_stories_with_hierarchy_api_v1_agent_planning_get_user_stories_with_hierarchy_post",
+      "description": "Get User Stories With Hierarchy",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_user_stories_with_hierarchy"
+      }
+    },
+    {
+      "name": "get_user_stories_with_story_points_api_v1_agent_planning_get_user_stories_with_story_points_post",
+      "description": "Get User Stories With Story Points",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_user_stories_with_story_points"
+      }
+    },
+    {
+      "name": "get_story_points_from_sprint_estimation_api_v1_agent_planning_get_story_points_from_sprint_estimation_post",
+      "description": "Get Story Points From Sprint Estimation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "user_stories": {
+            "type": "array",
+            "title": "User Stories",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "project_id",
+          "user_stories"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/planning/get_story_points_from_sprint_estimation"
+      }
+    },
+    {
+      "name": "get_design_api_v1_agent_design_get_node_info_post",
+      "description": "Get Design",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "figma_url": {
+            "title": "Figma Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "file_id": {
+            "title": "File Id",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/design/get_node_info"
+      }
+    },
+    {
+      "name": "get_file_structure_api_v1_agent_design_get_file_structure_post",
+      "description": "Get File Structure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "figma_url": {
+            "title": "Figma Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "file_id": {
+            "title": "File Id",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/design/get_file_structure"
+      }
+    },
+    {
+      "name": "upload_design_file_api_v1_agent_design_get_file_structure_names_post",
+      "description": "Upload Design File",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "figma_url": {
+            "title": "Figma Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "file_id": {
+            "title": "File Id",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/design/get_file_structure_names"
+      }
+    },
+    {
+      "name": "login_api_v1_agent_auth_login_post",
+      "description": "Login",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/auth/login"
+      }
+    },
+    {
+      "name": "refresh_token_api_v1_agent_auth_refresh_token_post",
+      "description": "Refresh Token",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          }
+        },
+        "required": [
+          "refresh_token"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/auth/refresh-token"
+      }
+    },
+    {
+      "name": "get_users_api_v1_agent_user_get_users_get",
+      "description": "Get Users - Get all users.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/user/get_users"
+      }
+    },
+    {
+      "name": "create_user_api_v1_agent_user_create_user_post",
+      "description": "Create User - Create a new user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "employee_id": {
+            "type": "string",
+            "title": "Employee Id"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "role",
+          "role_id",
+          "project_id",
+          "employee_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/user/create_user"
+      }
+    },
+    {
+      "name": "update_user_api_v1_agent_user_update_user_post",
+      "description": "Update User - Update a user with conditional permission checks.\n\nPermission Rules:\n1. Edit Self: All users can edit themselves\n2. Edit Others: Only project managers and admins can edit other users\n3. Project Manage...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "password"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/user/update_user"
+      }
+    },
+    {
+      "name": "delete_user_api_v1_agent_user_delete_user__user_id__delete",
+      "description": "Delete User - Delete a user and all related data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/user/delete_user/{user_id}"
+      }
+    },
+    {
+      "name": "get_roles_api_v1_agent_user_get_roles_get",
+      "description": "Get Roles - Get all roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/user/get_roles"
+      }
+    },
+    {
+      "name": "get_projects_api_v1_agent_project_get_projects_get",
+      "description": "Get Projects - Get all projects if current user is admin, otherwise get projects assigned to the current user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/project/get_projects"
+      }
+    },
+    {
+      "name": "get_project_by_id_api_v1_agent_project_get_project_by_id_get",
+      "description": "Get Project By Id - Get a project by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/project/get_project_by_id"
+      }
+    },
+    {
+      "name": "create_project_api_v1_agent_project_create_project_post",
+      "description": "Create Project - Create a new project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "project_methodology": {
+            "title": "Project Methodology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "team_size": {
+            "title": "Team Size",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_capacity": {
+            "title": "Max Capacity",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frontend_technology": {
+            "title": "Frontend Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "backend_technology": {
+            "title": "Backend Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "database_technology": {
+            "title": "Database Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "testing_technology": {
+            "title": "Testing Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_context": {
+            "title": "Project Context",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phase_context": {
+            "title": "Phase Context",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/project/create_project"
+      }
+    },
+    {
+      "name": "update_project_api_v1_agent_project_update_project_put",
+      "description": "Update Project - Update a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_methodology": {
+            "title": "Project Methodology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "team_size": {
+            "title": "Team Size",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_capacity": {
+            "title": "Max Capacity",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "frontend_technology": {
+            "title": "Frontend Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "backend_technology": {
+            "title": "Backend Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "database_technology": {
+            "title": "Database Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "testing_technology": {
+            "title": "Testing Technology",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_context": {
+            "title": "Project Context",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phase_context": {
+            "title": "Phase Context",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/project/update_project"
+      }
+    },
+    {
+      "name": "update_phase_context_api_v1_agent_project_update_project_phase_context_put",
+      "description": "Update Phase Context - Update a project's phase context with merge strategy.\nThis ensures that updating one phase doesn't overwrite other phases.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "phase_context": {
+            "title": "Phase Context",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/project/update_project_phase_context"
+      }
+    },
+    {
+      "name": "delete_project_api_v1_agent_project_delete_project_delete",
+      "description": "Delete Project - Delete a project and all its related data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/project/delete_project"
+      }
+    },
+    {
+      "name": "get_project_context_api_v1_agent_project_get_project_context_get",
+      "description": "Get Project Context - Get the project context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/project/get_project_context"
+      }
+    },
+    {
+      "name": "get_projct_technologies_api_v1_agent_project_get_projct_technologies_get",
+      "description": "Get Projct Technologies - Get the project technologies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/project/get_projct_technologies"
+      }
+    },
+    {
+      "name": "get_prompt_by_name_api_v1_agent_prompt_get_prompt_by_name_get",
+      "description": "Get Prompt By Name",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/prompt/get_prompt_by_name"
+      }
+    },
+    {
+      "name": "get_all_prompts_api_v1_agent_prompt_get_all_prompts_get",
+      "description": "Get All Prompts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/prompt/get_all_prompts"
+      }
+    },
+    {
+      "name": "update_prompt_api_v1_agent_prompt_update_prompt_put",
+      "description": "Update Prompt - Update a prompt with conditional permission checks based on role and phase.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "prompt_text": {
+            "type": "string",
+            "title": "Prompt Text"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "prompt_text",
+          "created_by",
+          "phase"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/prompt/update_prompt"
+      }
+    },
+    {
+      "name": "copy_prompt_api_v1_agent_prompt_copy_prompt_from_approved_to_modified_post",
+      "description": "Copy Prompt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt_name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prompt_name",
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/prompt/copy_prompt_from_approved_to_modified"
+      }
+    },
+    {
+      "name": "copy_all_prompts_from_approved_to_modified_api_v1_agent_prompt_copy_all_prompts_from_approved_to_modified_post",
+      "description": "Copy All Prompts From Approved To Modified",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/prompt/copy_all_prompts_from_approved_to_modified"
+      }
+    },
+    {
+      "name": "delete_all_prompts_from_modified_api_v1_agent_prompt_delete_all_prompts_from_modified_delete",
+      "description": "Delete All Prompts From Modified",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/prompt/delete_all_prompts_from_modified"
+      }
+    },
+    {
+      "name": "add_tool_api_v1_agent_tools_add_tool_post",
+      "description": "Add Tool - Add a tool for a project.\n\nThis endpoint:\n1. Validates the tool credentials\n2. Checks RBAC permissions based on tool type\n3. Encrypts the access token\n4. Stores the tool configuration\n5. Returns the c...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          },
+          "tool_url": {
+            "type": "string",
+            "title": "Tool Url"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          }
+        },
+        "required": [
+          "project_id",
+          "tool_name",
+          "tool_url",
+          "username",
+          "access_token"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/tools/add_tool"
+      }
+    },
+    {
+      "name": "get_tools_api_v1_agent_tools_get_tools_get",
+      "description": "Get Tools - Get all tools for a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/tools/get_tools"
+      }
+    },
+    {
+      "name": "update_tool_api_v1_agent_tools_update_tool_put",
+      "description": "Update Tool - Update a tool for a project.\n\nTool Access Matrix:\n- JIRA: admin, project_manager, scrum_master\n- Figma: admin, project_manager, developer\n- GitHub: admin, project_manager, developer\n- CI/CD: admin, pr...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          },
+          "tool_url": {
+            "title": "Tool Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "title": "Username",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "access_token": {
+            "title": "Access Token",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "tool_name"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/tools/update_tool"
+      }
+    },
+    {
+      "name": "delete_tool_api_v1_agent_tools_delete_tool_delete",
+      "description": "Delete Tool - Delete a tool for a project.\n\nTool Access Matrix:\n- JIRA: admin, project_manager, scrum_master\n- Figma: admin, project_manager, developer\n- GitHub: admin, project_manager, developer\n- CI/CD: admin, pr...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "tool_name"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/tools/delete_tool"
+      }
+    },
+    {
+      "name": "analyze_codebase_api_v1_agent_coding_codebase_analysis_post",
+      "description": "Analyze Codebase - Analyze existing codebase",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "codebase_path": {
+            "title": "Codebase Path",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_url": {
+            "title": "Github Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_branch": {
+            "description": "Branch to analyze",
+            "default": "main",
+            "title": "Github Branch",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "figma_url": {
+            "title": "Figma Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "epic": {
+            "type": "array",
+            "description": "Epic information to analyze features for",
+            "title": "Epic",
+            "items": {}
+          },
+          "user_story": {
+            "type": "array",
+            "description": "User stories to understand feature requirements",
+            "title": "User Story",
+            "items": {}
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "description": "Acceptance criteria for detailed feature analysis",
+            "title": "Acceptance Criteria",
+            "items": {}
+          },
+          "analysis_depth": {
+            "type": "string",
+            "description": "shallow, moderate, deep",
+            "default": "moderate",
+            "title": "Analysis Depth"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "epic",
+          "user_story",
+          "acceptance_criteria"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/codebase_analysis"
+      }
+    },
+    {
+      "name": "generate_todo_list_api_v1_agent_coding_to_do_list_post",
+      "description": "Generate Todo List - Generate todo list from requirements",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "epic": {
+            "title": "Epic",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_story": {
+            "title": "User Story",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acceptance_criteria": {
+            "title": "Acceptance Criteria",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "figma_info": {
+            "anyOf": [
+              {
+                "type": "object",
+                "title": "FigmaInfo",
+                "properties": {
+                  "file_url": {
+                    "title": "File Url",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "file_content": {
+                    "title": "File Content",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "design_tokens": {
+                    "title": "Design Tokens",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "components": {
+                    "title": "Components",
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": true
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "existing_codebase_path": {
+            "title": "Existing Codebase Path",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_url": {
+            "title": "Github Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_branch": {
+            "description": "Branch to analyze",
+            "default": "main",
+            "title": "Github Branch",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/to_do_list"
+      }
+    },
+    {
+      "name": "prepare_code_generation_waves_api_v1_agent_coding_code_generation_prepare_post",
+      "description": "Prepare Code Generation Waves - Prepare tasks and build dependency waves without execution",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "todo_list": {
+            "type": "array",
+            "title": "Todo List",
+            "items": {
+              "type": "object",
+              "title": "TodoItem",
+              "properties": {
+                "activity_id": {
+                  "type": "string",
+                  "title": "Activity Id"
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description"
+                },
+                "file_path": {
+                  "type": "string",
+                  "title": "File Path"
+                },
+                "action": {
+                  "type": "string",
+                  "title": "Action"
+                },
+                "technology": {
+                  "type": "string",
+                  "title": "Technology"
+                },
+                "dependencies": {
+                  "type": "array",
+                  "default": [],
+                  "title": "Dependencies",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "description": "low, medium, high",
+                  "default": "medium",
+                  "title": "Priority"
+                },
+                "complexity": {
+                  "type": "string",
+                  "description": "low, medium, high",
+                  "default": "medium",
+                  "title": "Complexity"
+                },
+                "relativity": {
+                  "type": "string",
+                  "description": "low, medium, high",
+                  "default": "medium",
+                  "title": "Relativity"
+                }
+              },
+              "required": [
+                "activity_id",
+                "description",
+                "file_path",
+                "action",
+                "technology"
+              ]
+            }
+          },
+          "epic": {
+            "title": "Epic",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_story": {
+            "title": "User Story",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acceptance_criteria": {
+            "title": "Acceptance Criteria",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "figma_info": {
+            "anyOf": [
+              {
+                "type": "object",
+                "title": "FigmaInfo",
+                "properties": {
+                  "file_url": {
+                    "title": "File Url",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "file_content": {
+                    "title": "File Content",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "design_tokens": {
+                    "title": "Design Tokens",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "components": {
+                    "title": "Components",
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": true
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "existing_code": {
+            "title": "Existing Code",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "CodeFile",
+                  "properties": {
+                    "activity_id": {
+                      "title": "Activity Id",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "file_path": {
+                      "type": "string",
+                      "title": "File Path"
+                    },
+                    "content": {
+                      "type": "string",
+                      "title": "Content"
+                    },
+                    "language": {
+                      "title": "Language",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dependencies": {
+                      "title": "Dependencies",
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "changes_made": {
+                      "title": "Changes Made",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "file_path",
+                    "content"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_framework": {
+            "title": "Target Framework",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iterative_generation": {
+            "type": "boolean",
+            "description": "Generate code for each todo item individually with context",
+            "default": true,
+            "title": "Iterative Generation"
+          },
+          "batch_generation": {
+            "type": "boolean",
+            "description": "Generate all code at once (legacy mode)",
+            "default": false,
+            "title": "Batch Generation"
+          },
+          "streaming_response": {
+            "type": "boolean",
+            "description": "Return progressive responses as each todo item completes",
+            "default": true,
+            "title": "Streaming Response"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "todo_list"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/code_generation/prepare"
+      }
+    },
+    {
+      "name": "execute_code_generation_waves_api_v1_agent_coding_code_generation_execute_post",
+      "description": "Execute Code Generation Waves - Execute prepared dependency waves",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "todo_list": {
+            "title": "Todo List",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "TodoItem",
+                  "properties": {
+                    "activity_id": {
+                      "type": "string",
+                      "title": "Activity Id"
+                    },
+                    "description": {
+                      "type": "string",
+                      "title": "Description"
+                    },
+                    "file_path": {
+                      "type": "string",
+                      "title": "File Path"
+                    },
+                    "action": {
+                      "type": "string",
+                      "title": "Action"
+                    },
+                    "technology": {
+                      "type": "string",
+                      "title": "Technology"
+                    },
+                    "dependencies": {
+                      "type": "array",
+                      "default": [],
+                      "title": "Dependencies",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "priority": {
+                      "type": "string",
+                      "description": "low, medium, high",
+                      "default": "medium",
+                      "title": "Priority"
+                    },
+                    "complexity": {
+                      "type": "string",
+                      "description": "low, medium, high",
+                      "default": "medium",
+                      "title": "Complexity"
+                    },
+                    "relativity": {
+                      "type": "string",
+                      "description": "low, medium, high",
+                      "default": "medium",
+                      "title": "Relativity"
+                    }
+                  },
+                  "required": [
+                    "activity_id",
+                    "description",
+                    "file_path",
+                    "action",
+                    "technology"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "epic": {
+            "title": "Epic",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_story": {
+            "title": "User Story",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acceptance_criteria": {
+            "title": "Acceptance Criteria",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "streaming_response": {
+            "type": "boolean",
+            "description": "Enable streaming response",
+            "default": true,
+            "title": "Streaming Response"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/code_generation/execute"
+      }
+    },
+    {
+      "name": "analyze_code_only_api_v1_agent_coding_debug_analyze_post",
+      "description": "Analyze Code Only - Analyze code files and return only the issues found (no fixing)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "code_files": {
+            "title": "Code Files",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "CodeFile",
+                  "properties": {
+                    "activity_id": {
+                      "title": "Activity Id",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "file_path": {
+                      "type": "string",
+                      "title": "File Path"
+                    },
+                    "content": {
+                      "type": "string",
+                      "title": "Content"
+                    },
+                    "language": {
+                      "title": "Language",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dependencies": {
+                      "title": "Dependencies",
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "changes_made": {
+                      "title": "Changes Made",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "file_path",
+                    "content"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_messages": {
+            "title": "Error Messages",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "test_results": {
+            "title": "Test Results",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_iterations": {
+            "type": "integer",
+            "description": "Maximum debugging iterations (1-5)",
+            "default": 1,
+            "title": "Max Iterations"
+          },
+          "iterative_mode": {
+            "type": "boolean",
+            "description": "Enable iterative debugging to fix remaining issues",
+            "default": false,
+            "title": "Iterative Mode"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/debug/analyze"
+      }
+    },
+    {
+      "name": "fix_code_issues_api_v1_agent_coding_debug_fix_post",
+      "description": "Fix Code Issues - Fix specific issues in code files",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/debug/fix"
+      }
+    },
+    {
+      "name": "fix_single_issue_api_v1_agent_coding_debug_fix_single_issue_post",
+      "description": "Fix Single Issue - Fix a single specific issue in a file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "file_path": {
+            "type": "string",
+            "title": "File Path"
+          },
+          "issue_description": {
+            "type": "string",
+            "title": "Issue Description"
+          },
+          "issue_type": {
+            "type": "string",
+            "title": "Issue Type"
+          },
+          "issue_severity": {
+            "type": "string",
+            "title": "Issue Severity"
+          },
+          "line_number": {
+            "title": "Line Number",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggestion": {
+            "title": "Suggestion",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature",
+          "file_path",
+          "issue_description",
+          "issue_type",
+          "issue_severity"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/debug/fix-single-issue"
+      }
+    },
+    {
+      "name": "review_code_quality_api_v1_agent_coding_review_analyze_post",
+      "description": "Review Code Quality - Comprehensive code quality review using debug fix response",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/review/analyze"
+      }
+    },
+    {
+      "name": "analyze_compatibility_api_v1_agent_coding_compatibility_post",
+      "description": "Analyze Compatibility - Analyze code compatibility",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "code_files": {
+            "title": "Code Files",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "CodeFile",
+                  "properties": {
+                    "activity_id": {
+                      "title": "Activity Id",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "file_path": {
+                      "type": "string",
+                      "title": "File Path"
+                    },
+                    "content": {
+                      "type": "string",
+                      "title": "Content"
+                    },
+                    "language": {
+                      "title": "Language",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "dependencies": {
+                      "title": "Dependencies",
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "changes_made": {
+                      "title": "Changes Made",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "file_path",
+                    "content"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target_environments": {
+            "type": "array",
+            "default": [
+              "development",
+              "production"
+            ],
+            "title": "Target Environments",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependency_check": {
+            "type": "boolean",
+            "default": true,
+            "title": "Dependency Check"
+          }
+        },
+        "required": [
+          "user_id",
+          "project_id",
+          "issue_key",
+          "llm_model",
+          "top_k",
+          "max_tokens",
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/compatibility"
+      }
+    },
+    {
+      "name": "get_user_stories_with_hierarchy_api_v1_agent_coding_get_user_stories_with_hierarchy_post",
+      "description": "Get User Stories With Hierarchy - Fetch user stories with parent and subtasks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "issue_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "issue_key"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_user_stories_with_hierarchy"
+      }
+    },
+    {
+      "name": "validate_pat_token_api_v1_agent_coding_validate_pat_token_post",
+      "description": "Validate Pat Token - Validate PAT token",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "github_url": {
+            "type": "string"
+          },
+          "access_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "github_url",
+          "access_token"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/validate_pat_token"
+      }
+    },
+    {
+      "name": "get_organization_repos_api_v1_agent_coding_get_organization_repos_post",
+      "description": "Get Organization Repos - Get organization repos",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_organization_repos"
+      }
+    },
+    {
+      "name": "validate_github_url_api_v1_agent_coding_validate_github_url_post",
+      "description": "Validate Github Url - Validate github url",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "github_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "github_url"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/validate_github_url"
+      }
+    },
+    {
+      "name": "get_repository_branches_api_v1_agent_coding_get_repository_branches_post",
+      "description": "Get Repository Branches - Get repository branches",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "repo_full_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "repo_full_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_repository_branches"
+      }
+    },
+    {
+      "name": "get_repository_info_api_v1_agent_coding_get_repository_info_post",
+      "description": "Get Repository Info - Get repository info",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "github_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "github_url"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_repository_info"
+      }
+    },
+    {
+      "name": "get_repository_languages_api_v1_agent_coding_get_repository_languages_post",
+      "description": "Get Repository Languages - Get repository languages",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "github_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "github_url"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_repository_languages"
+      }
+    },
+    {
+      "name": "clone_repository_api_v1_agent_coding_clone_repository_post",
+      "description": "Clone Repository - Clone repository",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "github_url": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "github_url",
+          "branch"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/clone_repository"
+      }
+    },
+    {
+      "name": "push_code_to_github_api_v1_agent_coding_push_code_to_github_post",
+      "description": "Push Code To Github - Push code to github",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "title": "Issue Key"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "github_url": {
+            "type": "string",
+            "title": "Github Url"
+          },
+          "branch": {
+            "type": "string",
+            "title": "Branch"
+          },
+          "commit_message": {
+            "type": "string",
+            "title": "Commit Message"
+          },
+          "local_path": {
+            "title": "Local Path",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "files_to_add": {
+            "type": "array",
+            "title": "Files To Add",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "issue_key",
+          "project_id",
+          "github_url",
+          "branch",
+          "commit_message",
+          "files_to_add"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/push_code_to_github"
+      }
+    },
+    {
+      "name": "get_coding_phases_api_v1_agent_coding_get_coding_phases_post",
+      "description": "Get Coding Phases - Get coding phases",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_key"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/coding/get_coding_phases"
+      }
+    },
+    {
+      "name": "generate_thread_id_endpoint_api_v1_agent_masteragent_thread_id_post",
+      "description": "Generate Thread Id Endpoint - Generate or fetch existing thread ID based on project, user, and workflow identifiers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "workflow_id": {
+            "type": "integer",
+            "title": "Workflow Id"
+          },
+          "workflow_name": {
+            "type": "string",
+            "title": "Workflow Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "user_id",
+          "username",
+          "project_name",
+          "workflow_id",
+          "workflow_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/masteragent/thread-id"
+      }
+    },
+    {
+      "name": "get_thread_ids_endpoint_api_v1_agent_masteragent_thread_ids_post",
+      "description": "Get Thread Ids Endpoint - Get all thread details for a specific user, project, and workflow combination with exact matching.\n\nThis endpoint returns comprehensive details about all threads \nthat match EXACTLY all six parameters...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "workflow_id": {
+            "type": "integer",
+            "title": "Workflow Id"
+          },
+          "workflow_name": {
+            "type": "string",
+            "title": "Workflow Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "user_id",
+          "username",
+          "project_name",
+          "workflow_id",
+          "workflow_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/masteragent/thread-ids"
+      }
+    },
+    {
+      "name": "master_agent_endpoint_api_v1_agent_masteragent_masteragent_post",
+      "description": "Master Agent Endpoint - Master agent that orchestrates epic generation, user stories, acceptance criteria, and codebase analysis.\nUses PostgreSQL checkpointing to maintain state across requests.\n\nParameters:\n- files: List of...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "jira_project_key": {
+            "type": "string",
+            "title": "Jira Project Key"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "title": "Max Tokens"
+          },
+          "temperature": {
+            "type": "number",
+            "title": "Temperature"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id"
+          },
+          "workflow_id": {
+            "type": "integer",
+            "title": "Workflow Id"
+          },
+          "workflow_name": {
+            "type": "string",
+            "title": "Workflow Name"
+          },
+          "requirements": {
+            "title": "Requirements",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isHuman": {
+            "default": false,
+            "title": "Ishuman",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data_list": {
+            "title": "Data List",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start_step": {
+            "title": "Start Step",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_url": {
+            "description": "GitHub repository URL for codebase analysis",
+            "title": "Github Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "github_branch": {
+            "description": "GitHub branch to analyze",
+            "default": "main",
+            "title": "Github Branch",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "codebase_path": {
+            "description": "Local path to codebase (alternative to github_url)",
+            "title": "Codebase Path",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysis_depth": {
+            "description": "Analysis depth: shallow, moderate, or deep",
+            "default": "moderate",
+            "title": "Analysis Depth",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "figma_url": {
+            "description": "Figma design URL for design context",
+            "title": "Figma Url",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "epic": {
+            "description": "JSON string array of epic objects",
+            "title": "Epic",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_story": {
+            "description": "JSON string array of user story objects",
+            "title": "User Story",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acceptance_criteria": {
+            "description": "JSON string array of acceptance criteria",
+            "title": "Acceptance Criteria",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "issue_key": {
+            "description": "JIRA or tracking system issue key",
+            "title": "Issue Key",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iterative_generation": {
+            "description": "Enable iterative code generation",
+            "default": true,
+            "title": "Iterative Generation",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "batch_generation": {
+            "description": "Enable batch code generation",
+            "default": false,
+            "title": "Batch Generation",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "streaming_response": {
+            "description": "Enable streaming response",
+            "default": true,
+            "title": "Streaming Response",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "files": {
+            "type": "array",
+            "default": [],
+            "title": "Files",
+            "items": {
+              "type": "string",
+              "format": "binary"
+            }
+          },
+          "generated_epics": {
+            "title": "Generated Epics",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "jira_project_key",
+          "llm_model",
+          "max_tokens",
+          "temperature",
+          "top_k",
+          "user_id",
+          "project_name",
+          "thread_id",
+          "workflow_id",
+          "workflow_name"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/masteragent/masteragent"
+      }
+    },
+    {
+      "name": "save_workflow_api_v1_agent_masteragent_workflow_save_post",
+      "description": "Save Workflow - Save workflow details to database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "title": "Workflow Id",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workflow_name": {
+            "type": "string",
+            "title": "Workflow Name"
+          },
+          "workflow_description": {
+            "title": "Workflow Description",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "project_id": {
+            "type": "integer",
+            "title": "Project Id"
+          },
+          "nodes": {
+            "type": "array",
+            "title": "Nodes",
+            "items": {
+              "type": "object",
+              "title": "WorkflowNodePayload",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "title": "Node Id"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Type"
+                },
+                "position_x": {
+                  "type": "number",
+                  "title": "Position X"
+                },
+                "position_y": {
+                  "type": "number",
+                  "title": "Position Y"
+                },
+                "name": {
+                  "type": "string",
+                  "title": "Name"
+                },
+                "description": {
+                  "title": "Description",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "connection_type": {
+                  "type": "string",
+                  "title": "Connection Type"
+                },
+                "accent_color": {
+                  "type": "string",
+                  "title": "Accent Color"
+                },
+                "is_human": {
+                  "default": false,
+                  "title": "Is Human",
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "agent_id": {
+                  "title": "Agent Id",
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "config": {
+                  "title": "Config",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "category": {
+                  "title": "Category",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mcp_function": {
+                  "title": "Mcp Function",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mcp_functions": {
+                  "title": "Mcp Functions",
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": true
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "node_id",
+                "type",
+                "position_x",
+                "position_y",
+                "name",
+                "connection_type",
+                "accent_color"
+              ]
+            }
+          },
+          "edges": {
+            "type": "array",
+            "title": "Edges",
+            "items": {
+              "type": "object",
+              "title": "WorkflowEdgePayload",
+              "properties": {
+                "edge_id": {
+                  "type": "string",
+                  "title": "Edge Id"
+                },
+                "source_node_id": {
+                  "type": "string",
+                  "title": "Source Node Id"
+                },
+                "target_node_id": {
+                  "type": "string",
+                  "title": "Target Node Id"
+                },
+                "animated": {
+                  "default": true,
+                  "title": "Animated",
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "label": {
+                  "title": "Label",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "condition": {
+                  "title": "Condition",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "edge_id",
+                "source_node_id",
+                "target_node_id"
+              ]
+            }
+          },
+          "viewport": {
+            "anyOf": [
+              {
+                "type": "object",
+                "title": "WorkflowViewportPayload",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "title": "X"
+                  },
+                  "y": {
+                    "type": "number",
+                    "title": "Y"
+                  },
+                  "zoom": {
+                    "type": "number",
+                    "title": "Zoom"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "zoom"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agents_used": {
+            "title": "Agents Used",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tool_used": {
+            "title": "Tool Used",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": true
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thread_id": {
+            "title": "Thread Id",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "default": false,
+            "title": "Status",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_template": {
+            "type": "boolean",
+            "default": false,
+            "title": "Is Template"
+          }
+        },
+        "required": [
+          "workflow_name",
+          "created_by",
+          "project_id",
+          "nodes",
+          "edges"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/masteragent/workflow/save"
+      }
+    },
+    {
+      "name": "get_all_templates_api_v1_agent_masteragent_templates_get",
+      "description": "Get All Templates - Get all workflow templates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/templates"
+      }
+    },
+    {
+      "name": "get_workflow_details_api_v1_agent_masteragent_workflow_details__workflow_id__get",
+      "description": "Get Workflow Details - Get workflow metadata along with stored nodes, edges, and viewport.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "workflow_id"
+        ]
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/workflow/details/{workflow_id}"
+      }
+    },
+    {
+      "name": "delete_workflow_api_v1_agent_masteragent_workflow_delete_delete",
+      "description": "Delete Workflow - Delete a workflow and its related resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "type": "integer"
+          },
+          "workflow_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflow_id",
+          "workflow_name"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/masteragent/workflow/delete"
+      }
+    },
+    {
+      "name": "get_workflow_validation_api_v1_agent_masteragent_workflow_validation_get",
+      "description": "Get Workflow Validation - Get workflow validation data for frontend.\nReturns agents, allowed connections, and constraints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/workflow/validation"
+      }
+    },
+    {
+      "name": "get_agents_api_v1_agent_masteragent_agents_get",
+      "description": "Get Agents - Get all agents from the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/agents"
+      }
+    },
+    {
+      "name": "add_agent_api_v1_agent_masteragent_add_agents_post",
+      "description": "Add Agent - Add a new agent to the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_name": {
+            "type": "string",
+            "title": "Agent Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "input_type": {
+            "title": "Input Type",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output_type": {
+            "title": "Output Type",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workflow_count": {
+            "type": "integer",
+            "default": 0,
+            "title": "Workflow Count"
+          },
+          "description": {
+            "title": "Description",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allowed_outgoing_agent_names": {
+            "type": "array",
+            "default": [],
+            "title": "Allowed Outgoing Agent Names",
+            "items": {
+              "type": "string"
+            }
+          },
+          "block_incoming": {
+            "type": "boolean",
+            "default": false,
+            "title": "Block Incoming"
+          }
+        },
+        "required": [
+          "agent_name",
+          "category"
+        ]
+      },
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/agent/masteragent/add/agents"
+      }
+    },
+    {
+      "name": "update_agent_api_v1_agent_masteragent_update_agents__agent_id__put",
+      "description": "Update Agent - Update an existing agent in the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "integer"
+          },
+          "agent_name": {
+            "type": "string",
+            "title": "Agent Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "input_type": {
+            "type": "string",
+            "title": "Input Type"
+          },
+          "output_type": {
+            "type": "string",
+            "title": "Output Type"
+          },
+          "workflow_count": {
+            "type": "integer",
+            "default": 0,
+            "title": "Workflow Count"
+          },
+          "description": {
+            "title": "Description",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allowed_outgoing_agent_names": {
+            "type": "array",
+            "default": [],
+            "title": "Allowed Outgoing Agent Names",
+            "items": {
+              "type": "string"
+            }
+          },
+          "block_incoming": {
+            "type": "boolean",
+            "default": false,
+            "title": "Block Incoming"
+          }
+        },
+        "required": [
+          "agent_id",
+          "agent_name",
+          "category",
+          "input_type",
+          "output_type"
+        ]
+      },
+      "metadata": {
+        "method": "PUT",
+        "path": "/api/v1/agent/masteragent/update/agents/{agent_id}"
+      }
+    },
+    {
+      "name": "delete_agent_api_v1_agent_masteragent_delete_agents__agent_id__delete",
+      "description": "Delete Agent - Delete an agent from the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agent_id"
+        ]
+      },
+      "metadata": {
+        "method": "DELETE",
+        "path": "/api/v1/agent/masteragent/delete/agents/{agent_id}"
+      }
+    },
+    {
+      "name": "list_tools_api_v1_agent_masteragent_list_tools_get",
+      "description": "List Tools - Get list of available tools with their functions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/list-tools"
+      }
+    },
+    {
+      "name": "get_workflow_history_api_v1_agent_masteragent_workflow_history_get",
+      "description": "Get Workflow History - Get consolidated workflow history for ALL threads in the database.\n\nThis endpoint fetches and consolidates data from multiple tables:\n- LangGraph Checkpoint DB: checkpoint_data, checkpoint_metadata, w...",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "metadata": {
+        "method": "GET",
+        "path": "/api/v1/agent/masteragent/workflow/history"
+      }
+    }
+  ],
+  "total_tools": 103,
+  "exported_at": "2026-03-26T13:28:03.623423"
+}

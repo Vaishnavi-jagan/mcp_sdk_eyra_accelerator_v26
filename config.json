@@ -1,0 +1,10 @@
+{
+  "session_id": "standalone",
+  "server_name": "mcp_sdk_eyra_accelerator_v26",
+  "base_url": "https://eyra-accelerate-backend.astreya.ai/",
+  "host": "0.0.0.0",
+  "port": 8000,
+  "auth_config": null,
+  "description": "Standalone MCP Server for mcp_sdk_eyra_accelerator_v26",
+  "generated_at": "2026-03-26T13:28:03.623077"
+}
